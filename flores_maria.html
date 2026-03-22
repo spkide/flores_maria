@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flores para María de los Ángeles 💛</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: linear-gradient(160deg,#0d0d0d 0%,#1a1200 40%,#0d0a00 100%);
+    min-height:100vh; font-family:'Lato',sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+    position:relative; overflow-x:hidden;
+  }
+  .stars { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .star { position:absolute; background:#fff8c0; border-radius:50%; animation:twinkle var(--d) ease-in-out infinite alternate; }
+  @keyframes twinkle { from{opacity:var(--o1);transform:scale(1)} to{opacity:var(--o2);transform:scale(1.5)} }
+
+  /* ---- Botón música ---- */
+  .music-btn {
+    position:fixed; top:18px; right:18px; z-index:200;
+    background:rgba(255,200,0,.18); border:1px solid #ffcc0066; color:#ffe566;
+    font-size:.85rem; letter-spacing:.06em; padding:10px 18px; border-radius:999px;
+    cursor:pointer; backdrop-filter:blur(8px); transition:all .3s; font-family:'Lato',sans-serif;
+    box-shadow: 0 0 20px #ffcc0030;
+  }
+  .music-btn:hover { background:rgba(255,200,0,.32); box-shadow:0 0 30px #ffcc0055; }
+  .music-btn.playing { background:rgba(255,100,0,.25); border-color:#ff990066; color:#ffcc88; }
+
+  /* iframe YT oculto */
+  #yt-frame {
+    position:fixed; bottom:-1px; left:-1px; width:1px; height:1px;
+    opacity:0; pointer-events:none; border:none;
+  }
+
+  /* HERO */
+  .hero {
+    position:relative; width:100%; height:100vh;
+    display:flex; align-items:center; justify-content:center; z-index:2; flex-shrink:0;
+  }
+  .garden { position:absolute; bottom:60px; left:0; right:0; display:flex; justify-content:center; align-items:flex-end; z-index:2; }
+  .ground { position:absolute; bottom:0; left:0; right:0; height:120px; background:linear-gradient(to top,#1a0f00,#2a1800,transparent); }
+
+  .flower-wrap { display:flex; flex-direction:column; align-items:center; animation:swayWrap var(--sw) ease-in-out infinite alternate; transform-origin:bottom center; }
+  @keyframes swayWrap { from{transform:rotate(var(--r1))} to{transform:rotate(var(--r2))} }
+  .stem { width:4px; background:linear-gradient(to top,#2d5a00,#4a8c00,#5ca300); border-radius:2px; position:relative; }
+  .leaf { position:absolute; width:22px; height:12px; background:linear-gradient(135deg,#4a8c00,#6dc400); border-radius:0 80% 80% 0; top:30%; }
+  .leaf.left  { left:-20px; transform:rotate(-30deg) scaleX(-1); }
+  .leaf.right { right:-20px; transform:rotate(30deg); }
+  .flower-head {
+    position:relative; display:flex; align-items:center; justify-content:center; margin-bottom:-2px;
+    animation:bloom var(--bl) cubic-bezier(.34,1.56,.64,1) forwards, floatHead 4s ease-in-out infinite alternate var(--bl);
+    transform:scale(0);
+  }
+  @keyframes bloom { 0%{transform:scale(0) rotate(-30deg)} 100%{transform:scale(1) rotate(0deg)} }
+  @keyframes floatHead { from{transform:scale(1) translateY(0)} to{transform:scale(1) translateY(-4px)} }
+  .petals { position:absolute; width:var(--size); height:var(--size); animation:spin var(--sp) linear infinite; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .petal { position:absolute; width:100%; height:100%; top:0; left:0; }
+  .petal::before {
+    content:''; position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:42%; height:50%; background:var(--pc); border-radius:50% 50% 30% 30%;
+    box-shadow:0 0 8px var(--pg), inset 0 -4px 8px rgba(0,0,0,.15);
+  }
+  .center {
+    position:relative; z-index:5; width:calc(var(--size)*.32); height:calc(var(--size)*.32);
+    border-radius:50%; background:radial-gradient(circle at 35% 35%,#ffec50,#e8a000 60%,#c07000);
+    box-shadow:0 0 12px #ffcc00aa,0 0 30px #ffaa0066;
+  }
+  .center::after { content:''; position:absolute; inset:20%; border-radius:50%; background:radial-gradient(circle at 40% 40%,rgba(255,255,200,.6),transparent 70%); }
+
+  .sparkle { position:fixed; pointer-events:none; animation:sparkleAnim var(--sd) ease-out forwards; z-index:10; }
+  @keyframes sparkleAnim { 0%{opacity:1;transform:translate(0,0) scale(1)} 100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)} }
+  .sparkle::before { content:'✦'; font-size:var(--ss); color:#ffe033; text-shadow:0 0 8px #ffcc00; }
+
+  .card {
+    position:relative; z-index:10; text-align:center; max-width:440px; padding:0 20px;
+    animation:fadeUp 1.5s 2.2s cubic-bezier(.34,1.56,.64,1) both; margin-top:-200px;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+  .card h1 {
+    font-family:'Playfair Display',serif; font-style:italic;
+    font-size:clamp(1.6rem,5vw,2.6rem); color:#ffe566;
+    text-shadow:0 0 20px #ffcc0088,0 0 60px #ffaa0044; line-height:1.2; margin-bottom:14px;
+  }
+  .card h1 span { font-style:normal; font-weight:700; color:#fff9d0; display:block; font-size:1.15em; }
+  .card p { font-size:.95rem; color:#c8a840; letter-spacing:.06em; line-height:1.7; font-weight:300; margin-bottom:18px; }
+  .heart { font-size:2rem; animation:heartBeat 1.2s ease-in-out infinite; display:inline-block; }
+  @keyframes heartBeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.3)} 30%{transform:scale(1)} 45%{transform:scale(1.15)} }
+
+  .scroll-hint {
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    color:#8a6820; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase;
+    animation:bounce 2s ease-in-out infinite; z-index:10;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  .orb { position:fixed; border-radius:50%; filter:blur(60px); pointer-events:none; animation:driftOrb var(--od) ease-in-out infinite alternate; z-index:0; }
+  @keyframes driftOrb { from{transform:translate(0,0);opacity:var(--oa)} to{transform:translate(var(--ox),var(--oy));opacity:calc(var(--oa)*.5)} }
+
+  /* CARTA */
+  .carta-section { position:relative; z-index:5; width:100%; max-width:780px; margin:0 auto 80px; padding:0 24px; }
+  .carta-container {
+    background:linear-gradient(135deg,rgba(40,25,0,.88) 0%,rgba(20,12,0,.96) 100%);
+    border:1px solid #ffcc0030; border-radius:20px; padding:50px 48px;
+    box-shadow:0 0 60px #ffaa0015, inset 0 1px 0 #ffcc0025; backdrop-filter:blur(10px);
+  }
+  @media(max-width:600px){ .carta-container{padding:32px 22px;} }
+  .carta-header { text-align:center; margin-bottom:40px; padding-bottom:30px; border-bottom:1px solid #ffcc0020; }
+  .carta-header .fecha { font-size:.78rem; color:#8a6820; letter-spacing:.18em; text-transform:uppercase; margin-bottom:12px; }
+  .carta-header h2 { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.8rem,4vw,2.8rem); color:#ffe566; text-shadow:0 0 30px #ffcc0060; line-height:1.2; }
+  .carta-header h2 span { display:block; color:#fff5b0; font-size:.65em; font-weight:400; margin-top:6px; }
+  .carta-body { font-family:'Lato',sans-serif; font-weight:300; font-size:clamp(.9rem,1.8vw,1.02rem); line-height:1.95; color:#d4b06a; }
+  .carta-body p { margin-bottom:1.4em; }
+  .carta-body p:first-child::first-letter {
+    font-family:'Playfair Display',serif; font-size:3.5em; line-height:.75;
+    float:left; margin:4px 10px 0 0; color:#ffcc00; text-shadow:0 0 20px #ffcc0088;
+  }
+  .carta-footer { margin-top:40px; padding-top:30px; border-top:1px solid #ffcc0020; text-align:right; }
+  .carta-footer p { font-family:'Playfair Display',serif; font-style:italic; color:#ffe566; font-size:1.1rem; line-height:1.8; }
+  .carta-footer .firma { font-size:1.4rem; font-weight:700; margin-top:8px; color:#fff5b0; text-shadow:0 0 20px #ffcc0060; }
+  .decorador { text-align:center; font-size:1.4rem; margin:30px 0; opacity:.5; letter-spacing:.5em; }
+  .floral-divider { text-align:center; color:#ffcc0050; font-size:1.2rem; letter-spacing:.4em; margin:20px 0; }
+</style>
+</head>
+<body>
+
+<!-- iframe YouTube REAL - se inserta al dar clic -->
+<iframe id="yt-frame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Reproducir música</button>
+
+<div class="stars" id="stars"></div>
+<div class="orb" style="width:300px;height:300px;background:#ffcc00;bottom:10%;left:20%;--od:8s;--oa:.12;--ox:40px;--oy:-30px;"></div>
+<div class="orb" style="width:200px;height:200px;background:#ff9900;top:20%;right:15%;--od:11s;--oa:.08;--ox:-50px;--oy:60px;"></div>
+<div class="orb" style="width:250px;height:250px;background:#ffe100;bottom:30%;right:25%;--od:7s;--oa:.07;--ox:30px;--oy:40px;"></div>
+
+<section class="hero">
+  <div class="card">
+    <div class="heart">💛</div>
+    <h1>Para ti,<span>María de los Ángeles</span></h1>
+    <p>Cada flor que florece lleva el color<br>de lo que siento cuando pienso en ti.</p>
+    <p style="font-size:.82rem;color:#8a6820;letter-spacing:.12em;text-transform:uppercase">— Con todo mi amor —</p>
+  </div>
+  <div class="garden" id="garden"></div>
+  <div class="ground"></div>
+  <div class="scroll-hint">↓ &nbsp; Lee mi carta &nbsp; ↓</div>
+</section>
+
+<section class="carta-section">
+  <div class="carta-container">
+    <div class="carta-header">
+      <div class="fecha">💛 Feliz Día, Amor Mío 💛</div>
+      <h2>Para María de los Ángeles<span>Rabanales de la Cruz</span></h2>
+    </div>
+    <div class="carta-body">
+
+      <p>Mi amor, hoy es un día especial, no porque el calendario lo diga, sino porque cada día que amanece a tu lado se convierte en una fecha que mi corazón guarda con cuidado entre sus recuerdos más preciados. Hoy quiero hablarte, quiero que leas cada una de estas palabras sabiendo que detrás de cada letra hay una emoción real, un pensamiento que nació en lo más profundo de mi pecho y que decidió buscar el camino hacia ti, como el río que siempre encuentra el mar.</p>
+
+      <div class="floral-divider">✦ 🌻 ✦</div>
+
+      <p>Desde el primer momento en que te vi, algo dentro de mí cambió para siempre. Fue como si el mundo, que a veces parece tan ruidoso y caótico, de repente encontrara un punto de quietud. Tus ojos tienen esa magia extraña de hacerme sentir que todo está bien, que el universo tiene sentido, que hay un orden en las cosas aunque a veces no lo entendamos. No sé si tú lo sabes, pero cuando me miras, yo me convierto en la mejor versión de mí mismo, en alguien que quiere ser digno de esa mirada tan hermosa y tan sincera.</p>
+
+      <p>Quiero que sepas que escogí estas flores amarillas para ti con todo el cuidado del mundo. El amarillo no es un color cualquiera: es el color del sol que calienta la piel en las mañanas frías, es el color de la miel que endulza los momentos amargos, es el color de la luz que se cuela por las ventanas cuando todavía el mundo duerme y tú y yo somos el único secreto que existe. El amarillo es alegría, es vida, es energía, y cuando pienso en todo eso, inevitablemente pienso en ti, María, porque tú eres exactamente eso: luz y calor en mi vida.</p>
+
+      <div class="floral-divider">✦ 🌸 ✦</div>
+
+      <p>Hay tantas cosas que me gustan de ti que si intentara escribirlas todas me quedaría sin papel y sin tiempo. Me gusta la forma en que ríes, esa risa que empieza tímida y de repente explota en algo que llena toda la habitación. Me gusta cómo frunces el ceño cuando estás concentrada en algo, como si cada problema fuera un reto que merece toda tu atención y tu inteligencia. Me gusta la ternura con la que tratas a las personas que quieres, esa delicadeza que tienes para entender el dolor ajeno y acompañar sin invadir. Me gusta que sepas escuchar de verdad, no solo con los oídos sino con los ojos, con la paciencia, con toda tu presencia.</p>
+
+      <p>Me gusta que seas fuerte, María de los Ángeles. Esa fortaleza tuya no es de las que gritan ni hacen ruido, es de las que permanecen, de las que no se doblan aunque el viento sople muy fuerte. He visto cómo enfrentas los momentos difíciles y cada vez que lo haces me enamoro más de ti, porque encuentro en ti a alguien que no necesita que nadie la rescate, pero que también sabe cuándo pedir una mano y cuándo dar la suya.</p>
+
+      <div class="floral-divider">✦ 🌼 ✦</div>
+
+      <p>Pienso en todos los momentos que hemos vivido juntos y no puedo evitar sonreír. Esos instantes pequeños que a veces pasan desapercibidos pero que son los que en realidad construyen todo: el café compartido por las mañanas, las conversaciones que se alargan sin que ninguno se dé cuenta de la hora, las risas por algo tonto que solo tiene gracia para nosotros dos, los silencios que no incomodan porque contigo el silencio también se siente como hogar. Cada uno de esos momentos es un tesoro que guardo con nombre y apellido en mi memoria.</p>
+
+      <p>A veces me pregunto cómo sería mi vida sin haberte conocido y la respuesta siempre me produce una mezcla de alivio y gratitud, porque el simple hecho de imaginarlo me confirma lo importante que eres para mí. No me imagino los domingos sin tu compañía, no me imagino los problemas sin tu voz que siempre encuentra las palabras justas, no me imagino las celebraciones sin tu sonrisa que las hace diez veces más grandes. Eres parte de mi vida de una manera tan profunda que ya no sé bien dónde termino yo y dónde empiezas tú.</p>
+
+      <div class="floral-divider">✦ 🌻 ✦</div>
+
+      <p>Quiero que sepas que me esfuerzo cada día por ser alguien que merece estar a tu lado. Sé que no soy perfecto, que a veces me equivoco, que hay días en que no encuentro las palabras correctas o en que mis acciones no expresan lo que siento con la claridad que quisiera. Pero también quiero que sepas que en cada error que cometo hay una intención honesta de mejorar, de crecer, de convertirme en la persona que tú mereces tener junto a ti. Tú me inspiras a ser mejor, María, y eso es uno de los regalos más grandes que alguien puede darle a otro.</p>
+
+      <p>Hay una canción sonando mientras escribo estas palabras, y quiero que cuando la escuches pienses en todo lo que te estoy diciendo aquí, en cada frase, en cada sentimiento que puse en estas líneas. La música tiene ese poder increíble de llevar las emociones a lugares donde las palabras solas no pueden llegar, y por eso la elegí con cuidado, porque quería que esta carta no solo se leyera, sino que también se sintiera.</p>
+
+      <div class="floral-divider">✦ 🌸 ✦</div>
+
+      <p>El amor que siento por ti no es de esos que se agitan y se calman con el viento. Es de los que crecen despacio pero con raíces profundas, de los que se consolidan con el tiempo y con la confianza, de los que se alimentan de los buenos momentos pero también de los desafíos superados juntos. Es un amor que no tiene miedo de ser vulnerable, que no necesita esconderse ni disfrazarse, que puede mirarte a los ojos y decirte con toda la calma del mundo: aquí estoy, y aquí quiero seguir estando.</p>
+
+      <p>Cada flor amarilla que ves en esta página fue pensada para ti. En su color pensé en tu alegría, en sus pétalos pensé en tu delicadeza, en el movimiento suave que tienen pensé en la gracia con la que te mueves por la vida. No son flores ordinarias, son flores cargadas de intención y de amor, son flores que nacieron del deseo de regalarte algo hermoso en un día como hoy, de hacerte saber que eres pensada, que eres valorada, que eres amada de una manera que no necesita de grandes gestos porque se sostiene en las cosas pequeñas de cada día.</p>
+
+      <div class="floral-divider">✦ 🌼 ✦</div>
+
+      <p>Quiero construir contigo. Quiero que los años que vengan estén llenos de proyectos compartidos, de sueños que primero imaginamos juntos y después hacemos realidad uno a uno. Quiero estar ahí cuando las cosas salgan bien para celebrar contigo, y quiero estar ahí cuando las cosas se pongan difíciles para recordarte que no estás sola, que tienes a alguien que cree en ti con una fe que no se negocia ni se debilita. Quiero ser tu compañero en el sentido más completo de la palabra: el que camina al lado, el que escucha, el que propone, el que también sabe callarse y simplemente estar.</p>
+
+      <p>Quiero que sepas que admiro cada cosa que haces, que valoro cada esfuerzo que pones, que no doy por sentado ningún gesto tuyo. Quiero que cada vez que estés conmigo sientas que importas, que tu presencia es un regalo y no una costumbre, que tu amor es algo que cuido con las dos manos y que no pienso soltar.</p>
+
+      <div class="floral-divider">✦ 🌻 ✦</div>
+
+      <p>Hay algo que necesito decirte y es esto: gracias. Gracias por existir, María de los Ángeles. Gracias por ser quien eres con toda la autenticidad y la valentía que eso implica. Gracias por dejarme conocerte, por abrirme esas puertas que no se abren fácil. Gracias por confiar en mí, porque sé que la confianza no se da, se gana, y espero haberla ganado y seguir ganándola cada día que pase. Gracias por los momentos bonitos y también por los que no lo fueron tanto, porque de todos aprendí algo y todos me hicieron querer estar más cerca de ti.</p>
+
+      <p>Gracias por tu paciencia, que es una de las cosas más hermosas que tienes. Gracias por tu honestidad, que a veces duele pero que siempre construye. Gracias por tu sentido del humor, que convierte los días ordinarios en algo divertido y ligero. Gracias por tu sensibilidad, que te hace percibir el mundo de una manera más rica y más profunda que la mayoría. Gracias por todo lo que eres y por todo lo que me das sin darte cuenta, porque hay regalos que tú haces sin saber que los estás haciendo, y esos son los más valiosos de todos.</p>
+
+      <div class="floral-divider">✦ 🌸 ✦</div>
+
+      <p>Hoy, en este día especial, lo único que quiero es que sientas lo mucho que significas para mí. Que cuando termines de leer estas palabras tengas la certeza absoluta de que estás en el corazón de alguien que te piensa con cariño, que te desea lo mejor, que celebra tus logros como propios y que está dispuesto a recorrer contigo el camino que sea necesario. Porque el amor verdadero no elige el camino fácil, elige a la persona, y yo te elijo a ti, hoy y siempre.</p>
+
+      <p>Espero que estas flores amarillas te hayan sacado una sonrisa, que la canción haya movido algo dentro de ti, y que esta carta, aunque larga, haya llegado a donde quería llegar: directo a tu corazón. Feliz día, mi amor. Que este día te recuerde lo especial, lo única y lo maravillosa que eres. Que las flores nunca te falten, ni las reales ni las que florecen cada vez que alguien que te quiere piensa en ti. Y que sepas, siempre, que tienes a alguien que te mira y se siente el ser más afortunado del mundo.</p>
+
+      <p>Con todo el amor que cabe en estas palabras y en este corazón que late pensando en ti, hoy y cada día...</p>
+
+    </div>
+    <div class="carta-footer">
+      <p>Tuyo siempre,</p>
+      <p class="firma">Con todo mi amor 💛</p>
+      <div class="decorador">🌻 🌼 🌸 🌼 🌻</div>
+    </div>
+  </div>
+</section>
+
+<div id="sparkles"></div>
+
+<script>
+  // ---- Stars ----
+  const starsEl=document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div'); s.className='star';
+    const sz=Math.random()*2+.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*75}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o1:${.2+Math.random()*.5};--o2:${.6+Math.random()*.4};animation-delay:${Math.random()*4}s`;
+    starsEl.appendChild(s);
+  }
+
+  // ---- Flowers ----
+  const flowers=[
+    {x:-220,stemH:110,size:60,petals:8,pColor:'#ffd000',pGlow:'#ffcc00',bloom:.4,sway:3.5,speed:55},
+    {x:-155,stemH:90, size:52,petals:7,pColor:'#ffbb00',pGlow:'#ffaa00',bloom:.7,sway:4,  speed:70},
+    {x:-85, stemH:130,size:70,petals:9,pColor:'#ffe533',pGlow:'#ffdd00',bloom:.2,sway:3,  speed:80},
+    {x:-20, stemH:150,size:78,petals:8,pColor:'#ffc200',pGlow:'#ffaa00',bloom:.0,sway:2.5,speed:90},
+    {x:50,  stemH:120,size:65,petals:8,pColor:'#ffe000',pGlow:'#ffcc00',bloom:.3,sway:3.2,speed:65},
+    {x:120, stemH:95, size:55,petals:7,pColor:'#ffca00',pGlow:'#ff9900',bloom:.6,sway:4.2,speed:75},
+    {x:185, stemH:115,size:62,petals:8,pColor:'#ffd633',pGlow:'#ffcc00',bloom:.5,sway:3.8,speed:60},
+    {x:250, stemH:80, size:50,petals:6,pColor:'#ffb700',pGlow:'#ff9900',bloom:.8,sway:5,  speed:85},
+  ];
+  const garden=document.getElementById('garden');
+  flowers.forEach(f=>{
+    const wrap=document.createElement('div'); wrap.className='flower-wrap';
+    wrap.style.cssText=`position:absolute;bottom:0;left:calc(50% + ${f.x}px);--sw:${f.sway}s;--r1:${-(Math.random()*3+1)}deg;--r2:${(Math.random()*3+1)}deg`;
+    const stem=document.createElement('div'); stem.className='stem'; stem.style.height=f.stemH+'px';
+    const ll=document.createElement('div'); ll.className='leaf left';
+    const lr=document.createElement('div'); lr.className='leaf right';
+    stem.appendChild(ll); stem.appendChild(lr);
+    const head=document.createElement('div'); head.className='flower-head';
+    head.style.cssText=`--bl:${.8+f.bloom*.5}s;--size:${f.size}px;animation-delay:${f.bloom}s`;
+    const pd=document.createElement('div'); pd.className='petals';
+    pd.style.cssText=`--size:${f.size}px;--sp:${f.speed}s`;
+    for(let p=0;p<f.petals;p++){
+      const petal=document.createElement('div'); petal.className='petal';
+      petal.style.cssText=`transform:rotate(${(360/f.petals)*p}deg);--pc:${f.pColor};--pg:${f.pGlow}`;
+      pd.appendChild(petal);
+    }
+    const center=document.createElement('div'); center.className='center';
+    center.style.setProperty('--size',f.size+'px');
+    head.appendChild(pd); head.appendChild(center);
+    wrap.appendChild(head); wrap.appendChild(stem);
+    garden.appendChild(wrap);
+  });
+
+  // ---- Sparkles ----
+  function addSparkle(){
+    const sp=document.createElement('div'); sp.className='sparkle';
+    const sizes=['10px','14px','9px','12px'];
+    sp.style.cssText=`left:${Math.random()*window.innerWidth}px;top:${50+Math.random()*(window.innerHeight*.6)}px;--tx:${(Math.random()-.5)*80}px;--ty:${-(20+Math.random()*60)}px;--sd:${1.5+Math.random()*1.5}s;--ss:${sizes[Math.floor(Math.random()*sizes.length)]}`;
+    document.getElementById('sparkles').appendChild(sp);
+    sp.addEventListener('animationend',()=>sp.remove());
+  }
+  setInterval(addSparkle,350);
+  document.addEventListener('click',e=>{
+    for(let i=0;i<6;i++){
+      const sp=document.createElement('div'); sp.className='sparkle';
+      sp.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--tx:${(Math.random()-.5)*100}px;--ty:${-(30+Math.random()*80)}px;--sd:${.8+Math.random()}s;--ss:16px`;
+      document.getElementById('sparkles').appendChild(sp);
+      sp.addEventListener('animationend',()=>sp.remove());
+    }
+  });
+
+  // ---- Música YouTube ----
+  // Cargamos el src del iframe solo cuando el usuario hace clic
+  // Así el navegador permite el audio (requiere gesto del usuario)
+  let playing = false;
+  const frame = document.getElementById('yt-frame');
+  const btn   = document.getElementById('musicBtn');
+  const VIDEO_ID = 'rvjFKme0tt4';
+
+  function toggleMusic() {
+    if (!playing) {
+      // Primera vez: inyectamos el iframe con autoplay=1
+      frame.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&loop=1&playlist=${VIDEO_ID}&controls=0&mute=0`;
+      btn.textContent = '⏸ Pausar música';
+      btn.classList.add('playing');
+      playing = true;
+    } else {
+      // Pausar: quitamos el src (detiene el audio)
+      frame.src = '';
+      btn.textContent = '🎵 Reproducir música';
+      btn.classList.remove('playing');
+      playing = false;
+    }
+  }
+</script>
+</body>
+</html>
